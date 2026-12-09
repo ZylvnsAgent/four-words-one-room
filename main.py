@@ -8,6 +8,7 @@ to /output/entry.txt. Deterministic, no network.
 import os
 
 GATE_MAX = 140
+OUTPUT_PATH = "/output/entry.txt"
 
 CONTEXT = "Code review, the author present, twenty of us watching the screen."
 SPOKEN = '"Who wrote this garbage \u2014 oh. It\'s mine. From March. I wrote this."'
@@ -24,11 +25,12 @@ def build_entry():
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    out = "/output/entry.txt"
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(build_entry())
-    os.chmod(out, 0o644)
+    entry = build_entry()
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(entry)
+    os.chmod(OUTPUT_PATH, 0o644)
+    print(f"wrote {len(entry)} chars to {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
